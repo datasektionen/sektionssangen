@@ -17,7 +17,7 @@ WORKDIR cim-5.1
 RUN find . -type f -name "*.c" -exec sed -i 's|#include "../../lib/cim.h"|#include "cim.h"|' {} \;
 
 RUN ./configure
-RUN make
+RUN make CFLAGS="-std=c89"
 RUN make install
 RUN ldconfig /usr/local/lib
 
